@@ -1,0 +1,25 @@
+<div class="targeta">
+  <div class="targeta-imatge">
+    <img [src]="element.imatgeUrl" [alt]="element.titol" />
+    @if (element.esPopular) {
+      <span class="badge-popular">⭐ Popular</span>
+    }
+  </div>
+
+  <div class="targeta-cos">
+    <h3>{{ element.titol }}</h3>
+    <p class="categoria">{{ element.categoria }}</p>
+    <p class="descripcio">{{ element.descripcio }}</p>
+    <p class="preu">{{ element.preu | currency:'EUR':'symbol':'1.2-2' }}</p>
+    <p class="estoc">Unitats disponibles: {{ element.unitats }}</p>
+
+    <button
+      class="btn-preferit"
+      [class.actiu]="esPreferit"
+      (click)="togglePreferit()"
+      [title]="esPreferit ? 'Eliminar de preferits' : 'Afegir a preferits'"
+    >
+      {{ esPreferit ? '❤️ Preferit' : '🤍 Afegir a preferits' }}
+    </button>
+  </div>
+</div>

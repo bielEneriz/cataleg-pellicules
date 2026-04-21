@@ -1,0 +1,34 @@
+<div class="cataleg-container">
+  <h1>🎬 Catàleg de Pel·lícules</h1>
+
+  <app-formulari-cerca (cercaEmesa)="onCerca($event)" />
+
+  <!-- Estat: Carregant -->
+  @if (elementService.carregant()) {
+    <div class="estat-carregant">
+      <div class="spinner"></div>
+      <p>Carregant pel·lícules...</p>
+    </div>
+  }
+
+  <!-- Estat: Error -->
+  @if (elementService.error()) {
+    <div class="estat-error">
+      <p>❌ {{ elementService.error() }}</p>
+      <button class="btn-reintentar" (click)="reintentar()">🔄 Reintentar</button>
+    </div>
+  }
+
+  <!-- Estat: Èxit -->
+  @if (!elementService.carregant() && !elementService.error()) {
+    @if (elementService.elements().length === 0) {
+      <p class="sense-resultats">No s'han trobat pel·lícules.</p>
+    } @else {
+      <div class="graella-elements">
+        @for (element of elementService.elements(); track element.id) {
+          <app-element-card [element]="element" />
+        }
+      </div>
+    }
+  }
+</div>

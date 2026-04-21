@@ -1,0 +1,40 @@
+<div class="formulari-cerca">
+  <form [formGroup]="formulari" autocomplete="off">
+    <div class="camp-cerca">
+      <input
+        type="text"
+        formControlName="termeCerca"
+        placeholder="Cerca pel·lícules..."
+        class="input-cerca"
+        [class.invalid]="termeCerca.invalid && termeCerca.touched"
+      />
+
+      <!-- Botó netejar: només visible quan hi ha text -->
+      @if (mostrarBotoClear) {
+        <button type="button" class="btn-netejar" (click)="netejar()">✕ Netejar</button>
+      }
+    </div>
+
+    <!-- Indicador validació asíncrona -->
+    @if (termeCerca.pending) {
+      <div class="validant">
+        <span class="spinner-petit"></span> Validant...
+      </div>
+    }
+
+    <!-- Errors de validació (només si touched) -->
+    @if (termeCerca.touched && termeCerca.errors) {
+      <div class="errors-validacio">
+        @if (termeCerca.errors['minlength']) {
+          <p>⚠️ El terme de cerca ha de tenir almenys 2 caràcters.</p>
+        }
+        @if (termeCerca.errors['maxlength']) {
+          <p>⚠️ El terme de cerca no pot superar els 50 caràcters.</p>
+        }
+        @if (termeCerca.errors['sensResultats']) {
+          <p>⚠️ No s'han trobat pel·lícules amb aquest terme.</p>
+        }
+      </div>
+    }
+  </form>
+</div>

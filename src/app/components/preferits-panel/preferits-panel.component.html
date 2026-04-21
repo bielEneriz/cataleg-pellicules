@@ -1,0 +1,59 @@
+<div class="preferits-panel">
+  <h2>❤️ Preferits <span class="comptador">({{ preferitsService.totalPreferits() }})</span></h2>
+
+  @if (preferitsService.preferits().length === 0) {
+    <p class="buit">No tens cap pel·lícula als preferits encara.</p>
+  } @else {
+    <div class="llista-preferits">
+      @for (element of preferitsService.preferits(); track element.id) {
+        <!-- Assegurem que el formulari existeix -->
+        {{ assegurarFormulari(element) }}
+
+        <div class="preferit-item">
+          <div class="preferit-cap">
+            <img [src]="element.imatgeUrl" [alt]="element.titol" class="miniatura" />
+            <div class="preferit-info">
+              <h3>{{ element.titol }}</h3>
+              <p>{{ element.categoria }}</p>
+            </div>
+            <button class="btn-eliminar-preferit" (click)="eliminarPreferit(element.id)" title="Eliminar de preferits">
+              🗑️
+            </button>
+          </div>
+
+          <!-- FormArray de notes -->
+          @if (formularis[element.id]) {
+            <div class="notes-seccio" [formGroup]="formularis[element.id]">
+              <h4>Notes</h4>
+
+              <div formArrayName="notes">
+                @for (notaCtrl of getNotes(element.id).controls; track $index) {
+                  <div class="nota-fila">
+                    <input
+                      type="text"
+                      [formControlName]="$index"
+                      placeholder="Escriu una nota..."
+                      class="input-nota"
+                      [class.invalid]="notaCtrl.invalid && notaCtrl.touched"
+                      (blur)="guardarNotes(element.id)"
+                    />
+                    <button type="button" class="btn-eliminar-nota" (click)="eliminarNota(element.id, $index)">✕</button>
+
+                    @if (notaCtrl.touched && notaCtrl.errors?.['minlength']) {
+                      <p class="error-nota">La nota ha de tenir almenys 3 caràcters.</p>
+                    }
+                    @if (notaCtrl.touched && notaCtrl.errors?.['required']) {
+                      <p class="error-nota">La nota no pot estar buida.</p>
+                    }
+                  </div>
+                }
+              </div>
+
+              <button type="button" class="btn-afegir-nota" (click)="afegirNota(element)">+ Afegir nota</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

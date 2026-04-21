@@ -1,0 +1,64 @@
+{
+  "pellicules": [
+    {
+      "id": "1",
+      "nom": "Dune: Part Two",
+      "descripcio": "Paul Atreides s'uneix als Fremen per venjar la seva família mentre intenta evitar un futur terrible.",
+      "categoria": "Ciència-ficció",
+      "preu": 9.99,
+      "imatge": "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+      "popular": true,
+      "stock": 100
+    },
+    {
+      "id": "2",
+      "nom": "Oppenheimer",
+      "descripcio": "La història del físic J. Robert Oppenheimer i el seu paper en el desenvolupament de la bomba atòmica.",
+      "categoria": "Drama",
+      "preu": 8.99,
+      "imatge": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+      "popular": true,
+      "stock": 75
+    },
+    {
+      "id": "3",
+      "nom": "Pobres criatures",
+      "descripcio": "La increïble evolució de Bella Baxter, ressuscitada per un brillant i poc convencional científic.",
+      "categoria": "Fantasia",
+      "preu": 7.99,
+      "imatge": "https://image.tmdb.org/t/p/w500/kCGlIMHnOm8JPXSmallFlBOcW.jpg",
+      "popular": true,
+      "stock": 50
+    },
+    {
+      "id": "4",
+      "nom": "Barbie",
+      "descripcio": "Barbie i Ken viuen en perfecta harmonia a Barbieland fins que un viatge al món real ho canvia tot.",
+      "categoria": "Comèdia",
+      "preu": 7.49,
+      "imatge": "https://image.tmdb.org/t/p/w500/iuFNMS8vlUPv4vLf6RNSYme7S7Z.jpg",
+      "popular": false,
+      "stock": 120
+    },
+    {
+      "id": "5",
+      "nom": "The Batman",
+      "descripcio": "Bruce Wayne investiga la corrupció a Gotham quan un assassí en sèrie comença a eliminar figures polítiques.",
+      "categoria": "Acció",
+      "preu": 6.99,
+      "imatge": "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+      "popular": false,
+      "stock": 80
+    },
+    {
+      "id": "6",
+      "nom": "Everything Everywhere All at Once",
+      "descripcio": "Una dona xinesa-americana descobreix que ha de connectar-se amb vides paral·leles per salvar el multivers.",
+      "categoria": "Ciència-ficció",
+      "preu": 8.49,
+      "imatge": "https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
+      "popular": true,
+      "stock": 60
+    }
+  ]
+}
