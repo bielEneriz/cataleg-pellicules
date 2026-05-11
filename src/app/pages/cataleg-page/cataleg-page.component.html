@@ -1,9 +1,7 @@
 <div class="cataleg-container">
   <h1>🎬 Catàleg de Pel·lícules</h1>
-
   <app-formulari-cerca (cercaEmesa)="onCerca($event)" />
 
-  <!-- Estat: Carregant -->
   @if (elementService.carregant()) {
     <div class="estat-carregant">
       <div class="spinner"></div>
@@ -11,15 +9,13 @@
     </div>
   }
 
-  <!-- Estat: Error -->
   @if (elementService.error()) {
     <div class="estat-error">
-      <p>❌ {{ elementService.error() }}</p>
+      <p>⚠️ {{ elementService.error() }}</p>
       <button class="btn-reintentar" (click)="reintentar()">🔄 Reintentar</button>
     </div>
   }
 
-  <!-- Estat: Èxit -->
   @if (!elementService.carregant() && !elementService.error()) {
     @if (elementService.elements().length === 0) {
       <p class="sense-resultats">No s'han trobat pel·lícules.</p>
@@ -31,4 +27,11 @@
       </div>
     }
   }
+
+  <h2>Llista virtualitzada (50 elements)</h2>
+  <cdk-virtual-scroll-viewport [itemSize]="80" style="height: 500px; border: 1px solid #ccc;">
+    <div *cdkVirtualFor="let element of elementsVirtualitzats" style="padding: 1rem; border-bottom: 1px solid #eee;">
+      {{ element.titol }}
+    </div>
+  </cdk-virtual-scroll-viewport>
 </div>

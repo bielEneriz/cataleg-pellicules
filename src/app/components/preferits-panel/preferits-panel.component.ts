@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { PreferitsService } from '../../serveis/preferits.service';
@@ -9,19 +9,15 @@ import { ElementCataleg } from '../../models/element.model';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './preferits-panel.component.html',
-  styleUrls: ['./preferits-panel.component.scss']
+  styleUrls: ['./preferits-panel.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PreferitsPanelComponent implements OnInit {
-
   formularis: { [id: string]: FormGroup } = {};
 
-  constructor(
-    private fb: FormBuilder,
-    public preferitsService: PreferitsService
-  ) {}
+  constructor(private fb: FormBuilder, public preferitsService: PreferitsService) {}
 
   ngOnInit(): void {
-    // Inicialitza formularis per a cada preferit existent
     this.preferitsService.preferits().forEach(element => {
       this.inicialitzarFormulari(element);
     });
@@ -31,7 +27,6 @@ export class PreferitsPanelComponent implements OnInit {
     const notesControls = (element.notes ?? []).map(nota =>
       this.fb.control(nota, [Validators.required, Validators.minLength(3)])
     );
-
     this.formularis[element.id] = this.fb.group({
       notes: this.fb.array(notesControls)
     });

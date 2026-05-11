@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ElementCataleg } from '../../models/element.model';
 import { PreferitsService } from '../../serveis/preferits.service';
@@ -8,7 +8,8 @@ import { PreferitsService } from '../../serveis/preferits.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './element-card.component.html',
-  styleUrls: ['./element-card.component.scss']
+  styleUrls: ['./element-card.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ElementCardComponent {
   @Input({ required: true }) element!: ElementCataleg;
