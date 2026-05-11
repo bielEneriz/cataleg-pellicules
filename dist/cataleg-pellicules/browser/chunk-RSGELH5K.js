@@ -1,0 +1,1 @@
+import{Ja as r,ab as s,bb as i,rb as n}from"./chunk-W52347K6.js";var a=class t{static \u0275fac=function(e){return new(e||t)};static \u0275cmp=r({type:t,selectors:[["app-preferits"]],decls:2,vars:0,template:function(e,p){e&1&&(s(0,"p"),n(1,"preferits works!"),i())},encapsulation:2})};export{a as Preferits};
