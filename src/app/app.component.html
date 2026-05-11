@@ -1,5 +1,7 @@
-<nav style="padding:1rem; background:#1976d2; color:white; margin-bottom:1rem;">
-  <a routerLink="/" style="color:white; margin-right:1rem; text-decoration:none;">🎬 Catàleg</a>
-  <a routerLink="/preferits" style="color:white; text-decoration:none;">❤️ Preferits</a>
+<nav style="padding:1rem; background:#1976d2; color:white; margin-bottom:1rem; display:flex; gap:1rem;">
+  <a routerLink="/cataleg" routerLinkActive="active" style="color:white; text-decoration:none;">🎬 Catàleg</a>
+  <a routerLink="/cerca" routerLinkActive="active" style="color:white; text-decoration:none;">🔍 Cerca</a>
+  <a routerLink="/preferits" routerLinkActive="active" style="color:white; text-decoration:none;">❤️ Preferits</a>
+  <a routerLink="/login" routerLinkActive="active" style="color:white; text-decoration:none;">👤 Login</a>
 </nav>
 <router-outlet />
