@@ -1,7 +1,15 @@
-<nav style="padding:1rem; background:#1976d2; color:white; margin-bottom:1rem; display:flex; gap:1rem;">
+<nav style="padding:1rem; background:#1976d2; color:white; margin-bottom:1rem; display:flex; gap:1rem; align-items:center;">
   <a routerLink="/cataleg" routerLinkActive="active" style="color:white; text-decoration:none;">🎬 Catàleg</a>
   <a routerLink="/cerca" routerLinkActive="active" style="color:white; text-decoration:none;">🔍 Cerca</a>
   <a routerLink="/preferits" routerLinkActive="active" style="color:white; text-decoration:none;">❤️ Preferits</a>
-  <a routerLink="/login" routerLinkActive="active" style="color:white; text-decoration:none;">👤 Login</a>
+  <span style="margin-left:auto;">
+    <ng-container *ngIf="usuari$ | async as usuari; else noAutenticat">
+      <span>👤 {{ usuari.nom }}</span>
+      <button (click)="authService.logout()" style="margin-left:1rem;">Tancar sessió</button>
+    </ng-container>
+    <ng-template #noAutenticat>
+      <a routerLink="/login" routerLinkActive="active" style="color:white; text-decoration:none;">Iniciar sessió</a>
+    </ng-template>
+  </span>
 </nav>
 <router-outlet />

@@ -1,1 +1,9 @@
-<p>login works!</p>
+<div style="padding: 2rem; max-width: 400px; margin: auto;">
+  <h2>Iniciar sessió</h2>
+  <div>
+    <input type="email" placeholder="Email" [(ngModel)]="email" style="display:block; width:100%; margin-bottom:1rem; padding:0.5rem;"/>
+    <input type="password" placeholder="Contrasenya" [(ngModel)]="contrasenya" style="display:block; width:100%; margin-bottom:1rem; padding:0.5rem;"/>
+    <button (click)="enviar()" style="padding:0.5rem 1rem;">Entrar</button>
+  </div>
+  <p *ngIf="error" style="color:red; margin-top:1rem;">{{ error }}</p>
+</div>
